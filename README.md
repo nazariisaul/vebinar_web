@@ -1,9 +1,5 @@
 # vebinar_web
 
-vebinar_web project
-
-**This website was created on the lessons together with mentor.**
-
 ---
 
 ## 🌐 Live Demo
@@ -52,3 +48,7 @@ benefits, the manufacturing process, and customer reviews.
 - **HTML5** (Semantic layout)
 - **CSS3** (Flexbox, Media Queries)
 - **Git & GitHub** (Version control and GitHub Pages deployment)
+
+---
+
+**This website was created on the lessons together with mentor.**
