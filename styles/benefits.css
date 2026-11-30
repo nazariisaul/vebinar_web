@@ -12,7 +12,8 @@
 
 .benefits-item {
   gap: 22px;
-  width: 308px;
+  width: 100%;
+  max-width: 308px;
   position: relative;
 }
 
@@ -50,7 +51,7 @@
   }
 }
 
-@media only screen and (min-width: 1158px) {
+@media only screen and (min-width: 1168px) {
   .benefits-list {
     justify-content: center;
     gap: 88px;

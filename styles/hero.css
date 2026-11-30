@@ -5,7 +5,6 @@
 .hero-wrapper {
   border-radius: 30px;
   padding: 390px 20px 20px;
-  min-width: 335px;
   background: rgba(17, 17, 17, 0.4);
   background-image:
     linear-gradient(rgba(17, 17, 17, 0.4) 0%, rgba(17, 17, 17, 0.4) 100%),

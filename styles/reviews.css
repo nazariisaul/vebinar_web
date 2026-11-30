@@ -1,12 +1,12 @@
 .review {
-  padding-bottom: 120px;
+  padding-bottom: 60px;
 }
 
 .review-container {
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: 90px;
+  gap: 72px;
 }
 
 .review-title {
@@ -15,8 +15,10 @@
 
 .review-list {
   display: flex;
-  justify-content: center;
-  gap: 28px;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  width: 100%;
 }
 
 .review-item {
@@ -29,8 +31,9 @@
   padding: 56px 24px 24px;
   box-shadow: 0 4px 10px 0 rgba(17, 17, 17, 0.1);
   background: #fff;
-  width: 360px;
-  height: 200px;
+  width: 100%;
+  max-width: 360px;
+  min-height: 200px;
 }
 
 .reviev-avatar {
@@ -75,7 +78,38 @@
 }
 
 @media only screen and (min-width: 768px) {
+  .review {
+    padding-bottom: 80px;
+  }
+
+  .review-container {
+    gap: 90px;
+  }
+
+  .review-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 64px 28px;
+  }
+
+  .review-item {
+    width: calc((100% - 28px) / 2);
+  }
 }
 
-@media only screen and (min-width: 1158px) {
+@media only screen and (min-width: 1168px) {
+  .review {
+    padding-bottom: 120px;
+  }
+
+  .review-list {
+    flex-wrap: nowrap;
+  }
+
+  .review-item {
+    width: 360px;
+    height: 200px;
+  }
 }

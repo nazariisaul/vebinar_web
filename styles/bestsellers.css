@@ -7,24 +7,28 @@
   align-items: center;
   justify-content: flex-start;
   flex-direction: column;
-  gap: 50px;
+  gap: 18px;
 }
 
-.bestsellerers-title {
-}
-
+/* Mobile: горизонтальний слайдер на CSS (scroll-snap) */
 .bestsellerers-list {
   display: flex;
   gap: 16px;
+  width: 100%;
+  padding-bottom: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
 }
 
 .bestsellerers-item {
-  width: 368px;
+  flex: 0 0 85%;
+  scroll-snap-align: start;
   border-radius: 0 0 16px 16px;
   transition: box-shadow 250ms ease-in-out;
 }
 
-.bestsellerers-item:hover {
+.bestsellerers-item:hover,
+.bestsellerers-item:focus {
   box-shadow: 0 4px 10px 0 rgba(30, 24, 35, 0.2);
 }
 
@@ -34,6 +38,7 @@
 }
 
 .bestsellerers-ill {
+  width: 100%;
   border-radius: 16px 16px 0 0;
 }
 
@@ -48,7 +53,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  padding: 40px;
+  padding: 24px;
 
   color: #fafafa;
   backdrop-filter: blur(16px);
@@ -62,13 +67,15 @@
   transition: transform 300ms ease-in-out;
 }
 
-.bestsellerers-item:hover .overlay {
+/* :focus потрібен для сенсорних екранів, де немає наведення */
+.bestsellerers-item:hover .overlay,
+.bestsellerers-item:focus .overlay {
   transform: translateY(0);
 }
 
 .bestsellerers-subtitle {
   font-weight: 600;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.33333;
   text-transform: uppercase;
   text-align: center;
@@ -76,11 +83,39 @@
   border-left: 1px solid rgba(17, 17, 17, 0.1);
   border-right: 1px solid rgba(17, 17, 17, 0.1);
   border-radius: 0 0 15px 15px;
-  padding: 28px;
+  padding: 20px 12px;
 }
 
 @media only screen and (min-width: 768px) {
+  .bestsellers-container {
+    gap: 0;
+  }
+
+  .bestsellerers-item {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+
+  .overlay {
+    padding: 40px;
+  }
+
+  .bestsellerers-subtitle {
+    font-size: 18px;
+    padding: 28px;
+  }
 }
 
-@media only screen and (min-width: 1158px) {
+@media only screen and (min-width: 1168px) {
+  .bestsellers-container {
+    gap: 50px;
+  }
+
+  .bestsellerers-list {
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  .bestsellerers-item {
+    flex-basis: calc((100% - 16px * 2) / 3);
+  }
 }

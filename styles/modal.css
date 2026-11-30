@@ -20,7 +20,7 @@
 
   transition:
     opacity 300ms ease-out 200ms,
-    visibiliti 300ms ease-out 200ms;
+    visibility 300ms ease-out 200ms;
 }
 
 .backdrop.is-open {
@@ -38,9 +38,12 @@
   transform: translateX(-50%) translateY(-70%);
 
   border-radius: 15px;
-  padding: 40px;
+  padding: 56px 20px 24px;
+  width: calc(100% - 40px);
   max-width: 518px;
-  min-height: 796px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
 
   transition: 150ms ease-out 0ms;
   transition-property: transform, opacity;
@@ -59,9 +62,9 @@
   transition-delay: 0ms;
 }
 
-/* body:has(.backdrop.is-open) {
-  overflow-y: hidden;
-} */
+body:has(.backdrop.is-open) {
+  overflow: hidden;
+}
 
 .modal-btn {
   position: absolute;
@@ -93,20 +96,17 @@
   max-width: 300px;
 
   font-weight: 600;
-  font-size: 24px;
-  line-height: 1.17;
+  font-size: 18px;
+  line-height: 1.2;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 
   color: #111;
 
-  margin-bottom: 40px;
+  margin-bottom: 24px;
 }
 
 /* Form */
-
-.modal-form {
-}
 
 .modal-form-field {
   margin-bottom: 18px;
@@ -126,10 +126,10 @@
 
 .modal-form-input {
   width: 100%;
-  height: 68px;
-  padding: 22px 62px;
+  height: 52px;
+  padding: 14px 48px;
 
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.33;
   letter-spacing: -0.02em;
   color: #404040;
@@ -151,7 +151,7 @@
 .modal-form-icon {
   position: absolute;
   top: 50%;
-  left: 24px;
+  left: 16px;
   transform: translateY(-50%);
 
   stroke: #404040;
@@ -167,13 +167,13 @@
 
 .modal-form-comment {
   width: 100%;
-  height: 138px;
+  height: 112px;
 
   border: 1px solid rgba(17, 17, 17, 0.1);
   border-radius: 12px;
-  padding: 22px 24px;
+  padding: 14px 16px;
 
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.33;
   color: #404040;
 
@@ -220,10 +220,7 @@
 /* Custom Checkbox */
 
 .modal-form-agreement {
-  margin-bottom: 40px;
-}
-
-.checkbox {
+  margin-bottom: 24px;
 }
 
 .modal-form-agreement-wrapper {
@@ -281,7 +278,7 @@
 .modal-form-error {
   position: absolute;
   top: 50%;
-  right: 24px;
+  right: 16px;
   transform: translateY(-50%);
   color: #e74a3b;
 
@@ -295,7 +292,38 @@
 }
 
 @media only screen and (min-width: 768px) {
-}
+  .modal {
+    padding: 40px;
+    min-height: min(796px, calc(100vh - 32px));
+  }
 
-@media only screen and (min-width: 1158px) {
+  .modal-caption {
+    margin-bottom: 40px;
+    font-size: 24px;
+    line-height: 1.17;
+  }
+
+  .modal-form-input {
+    height: 68px;
+    padding: 22px 62px;
+    font-size: 18px;
+  }
+
+  .modal-form-icon {
+    left: 24px;
+  }
+
+  .modal-form-error {
+    right: 24px;
+  }
+
+  .modal-form-comment {
+    height: 138px;
+    padding: 22px 24px;
+    font-size: 18px;
+  }
+
+  .modal-form-agreement {
+    margin-bottom: 40px;
+  }
 }
